@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>crate-digger</title>
+  <link rel="stylesheet" href="/style.css" />
+  <script src="https://unpkg.com/wavesurfer.js@7"></script>
+</head>
+<body>
+  <header>
+    <span class="logo">crate-digger</span>
+    <form id="open-form">
+      <input id="folder-input" type="text" placeholder="/path/to/album folder" spellcheck="false" />
+      <button type="submit">Open</button>
+    </form>
+    <span id="progress" class="progress"></span>
+  </header>
+
+  <main id="empty" class="empty">
+    <p>Open a folder of audio files to start digging.</p>
+    <p class="hint">e.g. <code>~/audio/library/qobuz/2026-05-30_traveler</code></p>
+  </main>
+
+  <main id="player" class="player hidden">
+    <div class="art-wrap">
+      <img id="art" alt="cover art" />
+    </div>
+
+    <div class="info">
+      <div id="title" class="title"></div>
+      <div id="artist" class="artist"></div>
+      <div id="album" class="album"></div>
+      <div id="specs" class="specs"></div>
+      <div id="path" class="path"></div>
+    </div>
+
+    <div class="wave-wrap">
+      <div id="waveform"></div>
+      <div class="times"><span id="cur">0:00</span><span id="dur">0:00</span></div>
+    </div>
+
+    <div class="controls">
+      <button data-key="d" class="btn toss">Toss <kbd>D</kbd></button>
+      <button data-key=" " class="btn play">Play/Pause <kbd>Space</kbd></button>
+      <button data-key="k" class="btn keep">Keep <kbd>K</kbd></button>
+      <button data-key="u" class="btn undo">Undo <kbd>U</kbd></button>
+    </div>
+  </main>
+
+  <aside id="sidebar" class="sidebar hidden"></aside>
+
+  <footer class="keys">
+    <span><kbd>Space</kbd> play</span>
+    <span><kbd>←</kbd>/<kbd>→</kbd> seek 5s</span>
+    <span><kbd>J</kbd>/<kbd>K</kbd> prev/next… <kbd>K</kbd> also keeps</span>
+    <span><kbd>D</kbd> toss → Trash</span>
+    <span><kbd>U</kbd> undo</span>
+  </footer>
+
+  <div id="toast" class="toast hidden"></div>
+  <script src="/app.js"></script>
+</body>
+</html>
